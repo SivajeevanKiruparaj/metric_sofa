@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://metric-sofas.vercel.app/sitemap.xml
