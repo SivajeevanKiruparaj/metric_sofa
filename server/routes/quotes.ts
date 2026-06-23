@@ -17,8 +17,8 @@ router.post("/", async (req, res) => {
 });
 
 router.put("/:id", async (req, res) => {
-  const user = await requireAdmin(req as any);
-  if (!user) return;
+  const user = await requireAdmin(req as any, res as any, () => {});
+if (!user) return;
 
   const quote = await QuoteRequest.findByIdAndUpdate(req.params.id, req.body, { new: true });
   if (!quote) return res.status(404).json({ error: "Request not found." });
@@ -26,7 +26,7 @@ router.put("/:id", async (req, res) => {
 });
 
 router.delete("/:id", async (req, res) => {
-  const user = await requireAdmin(req as any);
+  const user = await requireAdmin(req as any, res as any, () => {})
   if (!user) return;
 
   await QuoteRequest.findByIdAndDelete(req.params.id);

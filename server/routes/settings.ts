@@ -17,7 +17,7 @@ router.get("/", async (_, res) => {
 });
 
 router.put("/", async (req, res) => {
-  const user = await requireAdmin(req as any);
+  const user = await requireAdmin(req as any, res as any, () => {});
   if (!user) return;
   Object.assign(settings, req.body);
   res.json(settings);

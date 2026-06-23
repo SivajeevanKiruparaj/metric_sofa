@@ -17,15 +17,15 @@ router.post("/", async (req, res) => {
 });
 
 router.delete("/:id", async (req, res) => {
-  const user = await requireAdmin(req as any);
-  if (!user) return;
+ const user = await requireAdmin(req as any, res as any, () => {});
+if (!user) return;
 
   await Enquiry.findByIdAndDelete(req.params.id);
   res.json({ success: true });
 });
 
 router.put("/:id/contacted", async (req, res) => {
-  const user = await requireAdmin(req as any);
+  const user = await requireAdmin(req as any, res as any, () => {})
   if (!user) return;
 
   const enquiry = await Enquiry.findByIdAndUpdate(req.params.id, { contacted: true }, { new: true });

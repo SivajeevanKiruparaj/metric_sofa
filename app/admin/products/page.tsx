@@ -12,7 +12,10 @@ export default function AdminProducts() {
 
   useEffect(() => {
     const token = localStorage.getItem("ms_token");
-    if (!token) return (window.location.href = "/admin/login");
+    if (!token) {
+  window.location.href = "/admin/login";
+  return;
+}
     fetch(`${API_BASE}/products`)
       .then((r) => r.json())
       .then((data) => setProducts(data))
